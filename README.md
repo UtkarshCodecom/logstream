@@ -23,5 +23,4 @@ A virtualized log viewer in vanilla HTML, CSS and JavaScript: 50,000 logs plus 2
 **2. How does it tell my scrolling from auto-scroll, and how does Next Match work with a filter?**
 `lastTop` holds the `scrollTop` after the app's own last update. Auto-scroll only moves down, so a `scrollTop` smaller than `lastTop` means the user scrolled up, and `pinned` becomes false. This is checked in `onScroll()` and again in `render()` before auto-scrolling. Reaching the bottom pins it again. `matches` stores positions inside the filtered list, so `jump()` uses `position * ROW - (clientHeight - ROW) / 2`, which puts that row in the middle. Changing the filter rebuilds both lists.
 
-## AI use
-The code and this README were written with Claude (an AI assistant).
+
