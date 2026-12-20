@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogStream 50K</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%23007aff' d='M0 0h4v1H0zM0 1.5h3v1H0zM0 3h4v1H0z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="generator.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>LogStream 50K</h1>
+    <p>50,000 logs, streaming live, never more than 60 rows on the page.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Controls">
+      <div class="row" role="group" aria-label="Log levels">
+        <button type="button" data-level="INFO" aria-pressed="true">INFO</button>
+        <button type="button" data-level="WARN" aria-pressed="true">WARN</button>
+        <button type="button" data-level="ERROR" aria-pressed="true">ERROR</button>
+        <button type="button" data-level="DEBUG" aria-pressed="true">DEBUG</button>
+        <button type="button" id="pause">Pause stream</button>
+      </div>
+      <div class="row" style="margin-top: 8px">
+        <input type="text" id="search" placeholder="Search logs" aria-label="Search logs" autocomplete="off" spellcheck="false">
+        <label><input type="checkbox" id="regex"> Regex</label>
+        <button type="button" id="prev">Previous Match</button>
+        <button type="button" id="next">Next Match</button>
+        <span id="match-count" role="status"></span>
+      </div>
+      <div id="stats">
+        <span>Total Logs: <b id="total">0</b></span>
+        <span>Filtered Count: <b id="filtered">0</b></span>
+        <span>Active DOM Nodes: <b id="nodes">0</b></span>
+      </div>
+    </section>
+
+    <section class="panel terminal">
+      <div id="viewport" tabindex="0" aria-label="Log lines">
+        <div id="spacer"><div id="rows"></div></div>
+      </div>
+      <button type="button" id="latest" hidden>Jump to Latest ↓</button>
+    </section>
+  </main>
+</body>
+</html>
